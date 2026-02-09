@@ -7,8 +7,6 @@
 
 
 import SwiftUI
-import PencilKit
-import SwiftData
 internal import Combine
 
 final class DeviceOrientationObserver: ObservableObject {
@@ -22,6 +20,7 @@ final class DeviceOrientationObserver: ObservableObject {
         ) { [weak self] _ in
             self?.updateAngle()
         }
+        self.updateAngle()
     }
     
     private func updateAngle() {
@@ -29,13 +28,14 @@ final class DeviceOrientationObserver: ObservableObject {
         case .portrait, .faceUp, .faceDown, .unknown:
             angle = .degrees(0)
         case .landscapeLeft:
-            angle = .degrees(90)
-        case .landscapeRight:
             angle = .degrees(-90)
+        case .landscapeRight:
+            angle = .degrees(90)
         case .portraitUpsideDown:
             angle = .degrees(180)
         @unknown default:
             angle = .degrees(0)
         }
+        print("Updated angle to \(angle)")
     }
 }

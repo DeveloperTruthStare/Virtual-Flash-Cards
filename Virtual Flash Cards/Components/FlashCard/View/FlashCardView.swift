@@ -9,39 +9,42 @@ import SwiftUI
 import PencilKit
 import SwiftData
 
+
 struct FlashCardView: View {
     @Environment(DataContainer.self) private var dataContainer
     
     // MARK: Bindings
     @Binding var toolPicker: PKToolPicker
-    @Bindable var flashCard: FlashCardInstance
-        
+    @State var flashCard: FlashCardInstance
+    
     // MARK: Methods
     var requestSelection: () -> Void
-    var onFinishedDrag: (CGSize) -> Void = { _ in }
     
     // MARK: Internal State Variables
     @State private var isFlipped: Bool = false
     @State private var dragOffset: CGSize = .zero
-
-    // MARK: Constants
-    let CANVAS_SIZE = CGSize(width: 500, height: 300)
+    
+    var borderThickness: CGFloat = 1
         
     var body: some View {
         ZStack(alignment: .top) {
-            
             RoundedRectangle(cornerRadius: 20)
                 .fill(.blue)
-                .frame(width: 502, height: 302)
-                .offset(x: dragOffset.width, y: dragOffset.height - 1)
+                .frame(width: flashCard.width + (2 * borderThickness), height: flashCard.height + (2 * borderThickness))
+                .offset(x: dragOffset.width, y: dragOffset.height - borderThickness)
             
             FlashCardCanvas(flashCard: $flashCard.requiredCard, isFlipped: $isFlipped, toolPicker: $toolPicker)
                 .offset(x: dragOffset.width, y: dragOffset.height)
+                .frame(width: flashCard.width, height: flashCard.height)
+
             
             DragHandle(
                 dragOffset: $dragOffset,
                 onStartDragging: requestSelection,
-                onFinishDragging: onFinishedDrag,
+                onFinishDragging: { delta in
+                    flashCard.positionX = flashCard.positionX + delta.width
+                    flashCard.positionY = flashCard.positionY + delta.height
+                },
                 onDoubleTap: {
                     isFlipped.toggle()
                 },
@@ -55,7 +58,6 @@ struct FlashCardView: View {
                 .padding([.leading, .top], 5)
                 .offset(x: dragOffset.width, y: dragOffset.height)
         }
-        .frame(width: CANVAS_SIZE.width, height: CANVAS_SIZE.height)
     }
     
     // MARK: UI Elements

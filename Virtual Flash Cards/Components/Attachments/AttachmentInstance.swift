@@ -16,39 +16,32 @@ class AttachmentInstance {
     var positionX: Double = 0.0
     var positionY: Double = 0.0
     var scale: Double = 1.0
+    var width: Double = 250.0
+    var height: Double = 250.0
     
     var board: Board?
     var attachment: Attachment?
     
     var dateCreated: Date = Date.now
     
-    init(attachment: Attachment, board: Board?, positionX: Double, positionY: Double) {
+    init(attachment: Attachment, board: Board?, position: CGPoint, size: CGSize) {
         self.attachment = attachment
         self.board = board
-        self.positionX = positionX
-        self.positionY = positionY
+        self.positionX = max(position.x, 0)
+        self.positionY = max(position.y, 0)
+        self.width = size.width
+        self.height = size.height
         self.scale = 1.0
     }
 }
-
 
 extension AttachmentInstance {
     var requiredAttachment: Attachment {
         guard let attachment else { fatalError("Attachment is nil") }
         return attachment
     }
-    
-    var position: CGPoint {
-        get {
-            return CGPoint(x: self.positionX, y: self.positionY)
-        }
-        set {
-            self.positionX = newValue.x
-            self.positionY = newValue.y
-        }
-    }
-    
+
     static var ImagePreview: AttachmentInstance {
-        AttachmentInstance(attachment: Attachment.ImagePreview, board: nil, positionX: 0.0, positionY: 0.0)
+        AttachmentInstance(attachment: Attachment.ImagePreview, board: nil, position: .zero, size: CGSize(width: 250, height: 250))
     }
 }

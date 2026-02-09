@@ -9,6 +9,22 @@
 import SwiftUI
 import SwiftData
 
+
+struct DraggableView: View {
+    @Binding var offSet: CGSize
+    
+    var onStart: () -> Void?
+    var onFinished: (CGSize) -> Void?
+    var onDoubleTap: () -> Void?
+    @State var onDrag: (CGPoint, CGSize) -> Void?
+    
+    var body: some View {
+        ZStack(alignment: .center) {
+            
+        }
+    }
+}
+
 struct DragHandle<Title: View>: View {
     @Binding var dragOffset: CGSize
 
@@ -26,8 +42,8 @@ struct DragHandle<Title: View>: View {
             // MARK: Drag Handle View
             RoundedRectangle(cornerRadius: 20)
                 .fill(Color.blue)
-                .frame(width: dragOffset == .zero ? 150 : 500, height: dragOffset == .zero ? 25 : 40)
-                .position(x: (viewWidth / 2) + dragOffset.width, y: 21 + dragOffset.height)
+                .frame(width: dragOffset == .zero ? 150 : viewWidth, height: dragOffset == .zero ? 25 : 40)
+                .offset(x: dragOffset.width, y: dragOffset == .zero ? 5 : dragOffset.height)
                 .animation(.easeInOut(duration: 0.25), value: dragOffset == .zero)
                 .allowsHitTesting(false)
                 .overlay(alignment: .top) {
@@ -46,12 +62,11 @@ struct DragHandle<Title: View>: View {
                     onDoubleTap()
                 }
                 .gesture(dragGesture)
-
         }
     }
     
     private var dragGesture: some Gesture {
-        DragGesture()
+        DragGesture(minimumDistance: 0)
             .onChanged { value in
                 if dragOffset == .zero {
                     onStartDragging()

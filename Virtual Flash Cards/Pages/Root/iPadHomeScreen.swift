@@ -18,119 +18,67 @@ enum Sections {
 struct iPadHomeScreen: View {
     @Environment(DataContainer.self) private var dataContainer
     @Query(sort: \Board.name) private var boards: [Board]
+    @Query(sort: \Tag.tagName) private var tags: [Tag]
+    @Query(sort: \FlashCardInstance.id) var flashCards: [FlashCardInstance]
     
+    // MARK: Navigation State
     @State private var currentSection: Sections = .cards
+    @State private var currentBoard: Board = Board(name: "Temporary")
     
-    @State var currentBoard: Board = Board(name: "Temporary")
-    
-    @State private var showingExistingCards = false
-    
+    // MARK: Conditional Popup Windows
     @State private var creatingNewBoard = false
-    @State private var newBoardName: String = ""
+    @State private var showingBoardEditor = false
+    @State private var boardEditing: Board? = nil
     
-    @State private var scrollOffset: CGPoint = .zero
+    @State private var creatingNewTag = false
+    @State private var showingTagEditor = false
+    @State private var tagEditing: Tag? = nil
     
-    let canvasCoordinator = InfiniteCanvasCoordinator()
     @State var toolPicker = PKToolPicker()
-    
+        
     var body: some View {
         ZStack(alignment: .top) {
             switch currentSection {
             case .boards:
-                Group {
-                    BoardView(board: $currentBoard, coordinator: canvasCoordinator, toolPicker: $toolPicker)
-                    
-                    RadialMenu(
-                        alignment: .topTrailing,
-                        actions: createRadialMenuItems()
-                    )
-                    .padding()
-                }
+                BoardView(board: $currentBoard, toolPicker: $toolPicker)
             case .cards:
                 AllCardsView(toolPicker: $toolPicker)
             case .review:
-                ReviewPage(toolPicker: $toolPicker)
+                iPadReviewPage(toolPicker: $toolPicker)
             }
-        }
-        .sheet(isPresented: $creatingNewBoard) {
-            createNewBoardView
         }
         .overlay(alignment: .topLeading) {
-            SideMenu(alignment: .leading, menuSections: [createReviewSection(), createCardSection(), createBoardSection()])
-        }
-    }
-    
-    var createNewBoardView: some View {
-        VStack(spacing: 16) {
-            Text("Create New Board")
-                .font(.title2)
-                .bold()
-            TextField("Board name", text: $newBoardName)
-                .textFieldStyle(.roundedBorder)
-                .padding(.horizontal)
-            HStack {
-                Button("Cancel") {
-                    newBoardName = ""
-                    creatingNewBoard = false
+            SideMenu(alignment: .leading, menuSections: [
+                createReviewSection(),
+                createCardSection(),
+                MenuSection(header: "Views", actions: []),
+                createBoardSection(),
+                createTagSection()
+            ])
+            .sheet(isPresented: $creatingNewBoard) {
+                CreateNewBoardView { newBoard in
+                    dataContainer.context.insert(newBoard)
+                    try? dataContainer.context.save()
+                    currentBoard = newBoard
+                    currentSection = .boards
                 }
-                Button("Create") {
-                    let name = newBoardName.trimmingCharacters(in: .whitespacesAndNewlines)
-                    if !name.isEmpty {
-                        let board = Board(name: name)
-                        dataContainer.context.insert(board)
-                        try? dataContainer.context.save()
-                        newBoardName = ""
-                        creatingNewBoard = false
-                        currentBoard = board
-                        currentSection = .boards
-                    }
+            }
+            .sheet(isPresented: $creatingNewTag) {
+                TagEditor { newTag in
+                    dataContainer.context.insert(newTag)
+                    try? dataContainer.context.save()
                 }
-                .buttonStyle(.borderedProminent)
-                .disabled(newBoardName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+            }
+            .sheet(isPresented: $showingTagEditor) {
+                if let tag = tagEditing {
+                    TagEditor(state: TagEditingState.edit(tag))
+                }
             }
         }
-        .padding()
-        .presentationDetents([.fraction(0.25)])
     }
     
-    private func createRadialMenuItems() -> [MenuAction] {
-        return [
-            MenuAction(iconName: "clipboard", label: "New Board") { _ in
-                creatingNewBoard = true
-            },
-            MenuAction(iconName: "star", label: "Add Existing Card") { _ in
-                showingExistingCards = true
-            },
-            MenuAction(
-                iconName: "pencil",
-                label: "New Card",
-                action: { screenPoint in
-                    let worldPoint = canvasCoordinator.screenToWorld(screenPoint)
-                    
-                    Board.addNewFlashCard(to: currentBoard, position: CGPoint(x: worldPoint.x - 250, y: worldPoint.y - 130), in: dataContainer.context)
-                }, preview: AnyView(
-                    FlashCardView.Preview()
-                        .offset(x: 250, y: 250)
-                        .opacity(0.5)
-                )
-            ),
-            MenuAction(
-                iconName: "photo",
-                label: "Add an Image",
-                action: { screenPoint in
-                    let worldPoint = canvasCoordinator.screenToWorld(screenPoint)
-                    
-                    Board.addNewPhoto(to: currentBoard, position: CGPoint(x: worldPoint.x - 250, y: worldPoint.y - 75), in: dataContainer.context)
-                }, preview: AnyView(
-                    ImageInstanceView.Preview()
-                        .offset(x: 250, y: 250)
-                        .opacity(0.5)
-                )
-            )
-        ]
-    }
-    
-    func createReviewSection() -> MenuSection {
+    // MARK: Create Side Menu
+    private func createReviewSection() -> MenuSection {
         return MenuSection(header: "Review", actions: [
             MenuAction(iconName: "graduationcap.fill", label: "All Random SRS") { _ in
                 currentSection = .review
@@ -138,7 +86,7 @@ struct iPadHomeScreen: View {
         ])
     }
     
-    func createCardSection() -> MenuSection {
+    private func createCardSection() -> MenuSection {
         return MenuSection(header: "Cards", actions: [
             MenuAction(iconName: "clipboard", label: "View All Cards") { _ in
                 currentSection = .cards
@@ -146,18 +94,42 @@ struct iPadHomeScreen: View {
         ])
     }
     
-    func createBoardSection() -> MenuSection {
+    private func createBoardSection() -> MenuSection {
         var section = MenuSection(header: "Boards", actions: [])
         
         section.actions.append(
-            MenuAction(iconName: "plus", label: "Create New Board") { _ in
+            MenuAction(
+                iconName: "plus",
+                label: "Create New Board",
+            ) { _ in
                 creatingNewBoard = true
             }
         )
         
         for board in boards {
             section.actions.append(
-                MenuAction(iconName: "folder.fill", label: board.name) { _ in
+                MenuAction(
+                    iconName: "folder.fill",
+                    label: board.name,
+                    contextMenu: ContextMenu(
+                        options: .vertical,
+                        sections: [
+                            MenuSection(
+                                header: "Cards - \(board.requiredCards.count)",
+                                actions: [
+                                    MenuAction(iconName: "pencil", label: "Rename") { _ in
+                                        boardEditing = board
+                                        showingBoardEditor = true
+                                    },
+                                    MenuAction(iconName: "trash", label: "Delete", foregroundColor: .red) { _ in
+                                        dataContainer.context.delete(board)
+                                        try? dataContainer.context.save()
+                                    }
+                                ]
+                            )
+                        ]
+                    )
+                ) { _ in
                     currentSection = .boards
                     currentBoard = board
                 }
@@ -165,6 +137,33 @@ struct iPadHomeScreen: View {
         }
         return section
     }
+    
+    private func createTagSection() -> MenuSection {
+        var section = MenuSection(header: "Tags", actions: [
+            MenuAction(iconName: "plus", label: "Create New Tag") { _ in
+                creatingNewTag = true
+            }
+        ])
+        
+        for tag in tags {
+            section.actions.append(
+                MenuAction(
+                    iconName: tag.icon,
+                    label: tag.tagName,
+                    foregroundColor: tag.color
+                ) { _ in
+                    // Show Tag Editor
+                    tagEditing = tag
+                    showingTagEditor = true
+                }
+            )
+        }
+        
+        return section
+    }
 }
 
-
+#Preview {
+    iPadHomeScreen()
+        .sampleDataContainer()
+}

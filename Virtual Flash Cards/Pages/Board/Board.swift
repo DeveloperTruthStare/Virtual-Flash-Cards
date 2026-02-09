@@ -32,15 +32,14 @@ class Board {
 
 extension Board {
     static func addNewFlashCard(to board: Board, position: CGPoint,
-                         zIndex: Int = 0,
-                         in context: ModelContext) {
+                         zIndex: Double = 0,
+                         in context: ModelContext) -> FlashCardInstance {
         
         let card = FlashCard(front: PKDrawing().dataRepresentation(),
                              back: PKDrawing().dataRepresentation())
         
         let instance = FlashCardInstance(card: card,
-                                         positionX: position.x,
-                                         positionY: position.y,
+                                         position: position,
                                          board: board,
                                          zIndex: zIndex)
         
@@ -56,12 +55,14 @@ extension Board {
         } catch {
             fatalError("Failed to add flash card: \(error)")
         }
+        
+        return instance
     }
     
     static func addNewPhoto(to board: Board, position: CGPoint, in context: ModelContext) {
         let attachment = Attachment(attachmentType: .image)
         
-        let instance = AttachmentInstance(attachment: attachment, board: board, positionX: position.x, positionY: position.y)
+        let instance = AttachmentInstance(attachment: attachment, board: board, position: position, size: CGSize(width: 200, height: 200))
         
         if board.attachments == nil { board.attachments = [] }
         
@@ -88,4 +89,11 @@ extension Board {
         guard let attachments = self.attachments else { fatalError("Invariant Violated: Board.attachments should never be nil") }
         return attachments
     }
+    
+    
+    static let sampleData: [Board] = [
+        Board(name: "Board 𝛂"),
+        Board(name: "Board 𝛃"),
+        Board(name: "Board 𝛅")
+    ]
 }

@@ -30,7 +30,7 @@ struct MultiPicker<Option: Equatable, SelectionView: View>: View {
             }
             .buttonStyle(.glass)
             .popover(isPresented: $expanded, attachmentAnchor: .rect(.bounds), arrowEdge: .top) {
-                VStack {
+                ScrollView {
                     VStack {
                         Button ("No Selection") {
                             selectedOptions = []

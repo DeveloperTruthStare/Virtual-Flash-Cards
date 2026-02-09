@@ -17,11 +17,20 @@ struct iPhoneReviewPage: View {
     @State private var selectedCard: FlashCard = FlashCard.Preview
     @State private var showingAnswer = false
     
+    @State private var cardPool: [FlashCard] = []
+    @State private var reviewableCards: [FlashCard] = []
+    
     var body: some View {
         VStack(alignment: .leading) {
-            ScaledFlashCardView(flashCard: $selectedCard, isFlipped: .constant(showingAnswer), toolPicker: $toolPicker)
-                .padding()
-            // card stats
+            
+            FlashCardFilterBar(filteredCards: $cardPool)
+            
+            ZStack {
+                ScaledFlashCardView(flashCard: $selectedCard, isFlipped: .constant(showingAnswer), toolPicker: $toolPicker)
+                    .padding()
+            }
+            
+            // MARK: Card Stats
             ScrollView {
                 LazyVStack {
                     Text("Boards")
@@ -54,7 +63,9 @@ struct iPhoneReviewPage: View {
             .padding()
             
             Text("Last Reviewed: \(relativeTimeString(since: selectedCard.dateLastReviewed ?? Date.now))")
+                .padding(.horizontal)
             
+            // MARK: Bottom Buttons
             if !showingAnswer {
                 Button {
                     showingAnswer = true
@@ -89,10 +100,40 @@ struct iPhoneReviewPage: View {
         .navigationTitle("Review")
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(.thinMaterial)
+        .onChange(of: cardPool) {
+            getDueCards()
+            nextCard()
+        }
+    }
+    
+    private func getDueCards() {
+        var tmp: [FlashCard] = []
+        
+        for card in cardPool {
+            if isReviewDue(card: card) {
+                tmp.append(card)
+            } else {
+                print(timeUntilReviewDue(card: card))
+            }
+        }
+        
+        reviewableCards = tmp
+    }
+    
+    private func isReviewDue(card: FlashCard) -> Bool {
+        return timeUntilReviewDue(card: card) < 0
+    }
+    
+    private func timeUntilReviewDue(card: FlashCard) -> Double {
+        let hoursElapsed = Date.now.timeIntervalSince(card.dateLastReviewed ?? Date.now) / 3600.0
+        let expectedInterval = Double(pow(2.0, Double(card.bucket)))-1
+        let timeUntilReview = expectedInterval - hoursElapsed
+        return timeUntilReview
     }
     
     private func correctTap() {
         selectedCard.bucket += 1
+        reviewableCards.removeAll(where: { $0.id == selectedCard.id } )
         nextCard()
     }
     
@@ -105,7 +146,16 @@ struct iPhoneReviewPage: View {
         showingAnswer = false
         selectedCard.dateLastReviewed = Date.now
         // Get Next Card
-        selectedCard = flashCards.randomElement() ?? selectedCard
+        print(reviewableCards.count)
+        if reviewableCards.count == 0 {
+            getDueCards()
+        }
+        
+        if reviewableCards.count == 0 {
+            // No more cards due
+        }
+        
+        selectedCard = reviewableCards.randomElement() ?? selectedCard
     }
     
     private func relativeTimeString(since date: Date) -> String {

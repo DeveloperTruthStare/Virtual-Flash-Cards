@@ -9,29 +9,18 @@ import SwiftUI
 import SwiftData
 import PencilKit
 
+
 struct iPhoneHomeScreen: View {
-    @State var filteredCards: [FlashCard] = []
-    @State var selectedBoard: BoardFilter = .all
-    @State var toolPicker = PKToolPicker()
-    
+    @State private var toolPicker = PKToolPicker()
     var body: some View {
-        VStack {
-            Text("iPhone Home Screen")
-            BoardPicker(selectedFilter: $selectedBoard) { newCards in
-                filteredCards = newCards
+        NavigationStack {
+            NavigationLink(destination: iPhoneAllCardView()) {
+                Text("All Cards")
+                    .padding()
             }
-            ScrollView {
-                LazyVStack {
-                    ForEach(filteredCards) { card in
-                        ScaledFlashCardView(flashCard: .constant(card), toolPicker: $toolPicker)
-                            .clipShape(RoundedRectangle(cornerRadius: 15))
-                            .padding(5)
-                            .background(.blue)
-                            .clipShape(RoundedRectangle(cornerRadius: 10))
-                    }
-                }
-                .padding()
-                .frame(maxWidth: .infinity)
+            NavigationLink(destination: iPhoneReviewPage(toolPicker: $toolPicker)) {
+                Text("Review")
+                    .padding()
             }
         }
     }
@@ -39,5 +28,8 @@ struct iPhoneHomeScreen: View {
 
 #Preview {
     iPhoneHomeScreen()
-        .environment(DataContainer())
+        .sampleDataContainer()
 }
+
+
+

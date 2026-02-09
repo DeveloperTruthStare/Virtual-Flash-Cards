@@ -1,3 +1,11 @@
+//
+//  MenuSection.swift
+//  Virtual Flash Cards
+//
+//  Created by Miles  on 2/9/26.
+//
+
+
 import SwiftUI
 
 struct MenuSection {

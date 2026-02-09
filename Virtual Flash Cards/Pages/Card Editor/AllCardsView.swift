@@ -10,22 +10,26 @@ import SwiftUI
 import PencilKit
 import SwiftData
 
-
+enum FlashCardType {
+    case FrontBack
+    case FrontBackBidirectional
+    case ManyToOne
+    case OneToMany
+}
 
 struct AllCardsView: View {
     @Binding var toolPicker: PKToolPicker
     
-    @State var selectedFilter: BoardFilter = .all
     @State var filteredCards: [FlashCard] = []
+    
+    @Query(sort: \Board.name) private var boards: [Board]
+    
     
     var body: some View {
         VStack {
-            Text("\(selectedFilter.title)")
-                .font(Font.largeTitle.bold())
-            
-            BoardPicker(selectedFilter: $selectedFilter) { cards in
-                filteredCards = cards
-            }
+            FlashCardFilterBar(filteredCards: $filteredCards)
+                .padding([.leading], 300)
+                .padding([.trailing], 50)
             
             ScrollView {
                 LazyVStack {
@@ -42,4 +46,9 @@ struct AllCardsView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(.ultraThinMaterial)
     }
+}
+
+#Preview {
+    AllCardsView(toolPicker: .constant(PKToolPicker()))
+        .sampleDataContainer()
 }

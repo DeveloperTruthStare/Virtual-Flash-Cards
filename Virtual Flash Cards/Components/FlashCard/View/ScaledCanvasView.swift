@@ -14,7 +14,7 @@ struct ScaledFlashCardView: View {
     private let baseSize = CGSize(width: 500, height: 300)
     
     @Binding var flashCard: FlashCard
-    @State private var isFlipped = false
+    @Binding var isFlipped: Bool
     @Binding var toolPicker: PKToolPicker
     
     var body: some View {

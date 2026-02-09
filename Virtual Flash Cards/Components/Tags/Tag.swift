@@ -49,3 +49,14 @@ class Tag {
 }
 
 
+extension Tag {
+    static let sampleData: [Tag] = [
+        Tag(tagName: "Vocab", color: Color.red),
+        Tag(tagName: "Grammar", color: Color.blue),
+        Tag(tagName: "Alphabet", color: Color.green),
+    ]
+    
+    var requiredCards: [FlashCard] {
+        cards ?? []
+    }
+}

@@ -19,14 +19,22 @@ struct IndexCardCanvas : UIViewRepresentable {
     func makeUIView(context: Context) -> PKCanvasView {
         let view = PKCanvasView()
         
-        view.drawingPolicy = .pencilOnly
-        view.tool = PKInkingTool(.pen, color: .black, width: 5)
+        switch UIDevice.current.userInterfaceIdiom {
+        case .pad:
+            view.drawingPolicy = .pencilOnly
+            view.tool = PKInkingTool(.pen, color: .black, width: 5)
+            toolPicker.addObserver(view)
+            toolPicker.setVisible(true, forFirstResponder: view)
+            view.becomeFirstResponder()
+        case .phone:
+            view.drawingPolicy = .default
+        default:
+            print("Unsupported Device Type")
+        }
+        
         view.drawing = drawing
         view.delegate = context.coordinator
         
-        toolPicker.addObserver(view)
-        toolPicker.setVisible(true, forFirstResponder: view)
-        view.becomeFirstResponder()
 
         return view
     }

@@ -25,6 +25,7 @@ struct BoardPicker: View {
             return cards.filter { ($0.instances?.isEmpty ?? true) }
         case BoardFilter.board(let board):
             return board.requiredCards.map { card in card.requiredCard }
+        case BoardFilter.boards( _): return []
         }
     }
     

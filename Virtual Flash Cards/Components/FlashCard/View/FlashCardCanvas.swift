@@ -23,11 +23,9 @@ struct FlashCardCanvas: View {
         HStack {
             if isFlipped {
                 IndexCardCanvas(drawing: $flashCard.backDrawing, toolPicker: $toolPicker)
-                    .frame(width: 500, height: 300)
                     .transition(.move(edge: .trailing))
             } else {
                 IndexCardCanvas(drawing: $flashCard.frontDrawing, toolPicker: $toolPicker)
-                    .frame(width: 500, height: 300)
                     .transition(.move(edge: .leading))
             }
         }
