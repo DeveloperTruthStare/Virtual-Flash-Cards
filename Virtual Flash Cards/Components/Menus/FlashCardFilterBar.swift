@@ -14,7 +14,6 @@ internal import Combine
 struct FlashCardFilterBar: View {
     @Query(sort: \Board.name) private var boards: [Board]
     @Query(sort: \Tag.tagName) private var tags: [Tag]
-    
     @Query(sort: \FlashCard.dateCreated) private var flashCards: [FlashCard]
 
     @StateObject private var filterState: CardFilterState = CardFilterState()

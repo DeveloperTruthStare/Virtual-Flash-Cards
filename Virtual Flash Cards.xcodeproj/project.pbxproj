@@ -6,14 +6,65 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		02DC3FC82FE51C8F007CD9A0 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 02DC3FC72FE51C8F007CD9A0 /* WidgetKit.framework */; };
+		02DC3FCA2FE51C8F007CD9A0 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 02DC3FC92FE51C8F007CD9A0 /* SwiftUI.framework */; };
+		02DC3FDB2FE51C90007CD9A0 /* NightStandCardsExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 02DC3FC52FE51C8F007CD9A0 /* NightStandCardsExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		02DC3FD92FE51C90007CD9A0 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 02D5262C2F17085800155E21 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 02DC3FC42FE51C8F007CD9A0;
+			remoteInfo = NightStandCardsExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		02DC3FE02FE51C90007CD9A0 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				02DC3FDB2FE51C90007CD9A0 /* NightStandCardsExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
 		02D526342F17085800155E21 /* Virtual Flash Cards.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Virtual Flash Cards.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		02DC3FC52FE51C8F007CD9A0 /* NightStandCardsExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = NightStandCardsExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		02DC3FC72FE51C8F007CD9A0 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		02DC3FC92FE51C8F007CD9A0 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		02DC3FDC2FE51C90007CD9A0 /* Exceptions for "NightStandCards" folder in "NightStandCardsExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 02DC3FC42FE51C8F007CD9A0 /* NightStandCardsExtension */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		02D526362F17085800155E21 /* Virtual Flash Cards */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = "Virtual Flash Cards";
+			sourceTree = "<group>";
+		};
+		02DC3FCB2FE51C8F007CD9A0 /* NightStandCards */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				02DC3FDC2FE51C90007CD9A0 /* Exceptions for "NightStandCards" folder in "NightStandCardsExtension" target */,
+			);
+			path = NightStandCards;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -26,6 +77,15 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		02DC3FC22FE51C8F007CD9A0 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				02DC3FCA2FE51C8F007CD9A0 /* SwiftUI.framework in Frameworks */,
+				02DC3FC82FE51C8F007CD9A0 /* WidgetKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -33,6 +93,8 @@
 			isa = PBXGroup;
 			children = (
 				02D526362F17085800155E21 /* Virtual Flash Cards */,
+				02DC3FCB2FE51C8F007CD9A0 /* NightStandCards */,
+				02DC3FC62FE51C8F007CD9A0 /* Frameworks */,
 				02D526352F17085800155E21 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -41,8 +103,18 @@
 			isa = PBXGroup;
 			children = (
 				02D526342F17085800155E21 /* Virtual Flash Cards.app */,
+				02DC3FC52FE51C8F007CD9A0 /* NightStandCardsExtension.appex */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		02DC3FC62FE51C8F007CD9A0 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				02DC3FC72FE51C8F007CD9A0 /* WidgetKit.framework */,
+				02DC3FC92FE51C8F007CD9A0 /* SwiftUI.framework */,
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -55,10 +127,12 @@
 				02D526302F17085800155E21 /* Sources */,
 				02D526312F17085800155E21 /* Frameworks */,
 				02D526322F17085800155E21 /* Resources */,
+				02DC3FE02FE51C90007CD9A0 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				02DC3FDA2FE51C90007CD9A0 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				02D526362F17085800155E21 /* Virtual Flash Cards */,
@@ -70,6 +144,28 @@
 			productReference = 02D526342F17085800155E21 /* Virtual Flash Cards.app */;
 			productType = "com.apple.product-type.application";
 		};
+		02DC3FC42FE51C8F007CD9A0 /* NightStandCardsExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 02DC3FDD2FE51C90007CD9A0 /* Build configuration list for PBXNativeTarget "NightStandCardsExtension" */;
+			buildPhases = (
+				02DC3FC12FE51C8F007CD9A0 /* Sources */,
+				02DC3FC22FE51C8F007CD9A0 /* Frameworks */,
+				02DC3FC32FE51C8F007CD9A0 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				02DC3FCB2FE51C8F007CD9A0 /* NightStandCards */,
+			);
+			name = NightStandCardsExtension;
+			packageProductDependencies = (
+			);
+			productName = NightStandCardsExtension;
+			productReference = 02DC3FC52FE51C8F007CD9A0 /* NightStandCardsExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -77,11 +173,14 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 2610;
+				LastSwiftUpdateCheck = 2650;
 				LastUpgradeCheck = 2610;
 				TargetAttributes = {
 					02D526332F17085800155E21 = {
 						CreatedOnToolsVersion = 26.1.1;
+					};
+					02DC3FC42FE51C8F007CD9A0 = {
+						CreatedOnToolsVersion = 26.5;
 					};
 				};
 			};
@@ -100,12 +199,20 @@
 			projectRoot = "";
 			targets = (
 				02D526332F17085800155E21 /* Virtual Flash Cards */,
+				02DC3FC42FE51C8F007CD9A0 /* NightStandCardsExtension */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		02D526322F17085800155E21 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		02DC3FC32FE51C8F007CD9A0 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -122,7 +229,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		02DC3FC12FE51C8F007CD9A0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		02DC3FDA2FE51C90007CD9A0 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 02DC3FC42FE51C8F007CD9A0 /* NightStandCardsExtension */;
+			targetProxy = 02DC3FD92FE51C90007CD9A0 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		02D5263D2F17085900155E21 /* Debug */ = {
@@ -259,6 +381,8 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Virtual-Flash-Cards-Info.plist";
+				INFOPLIST_KEY_NSCameraUsageDescription = Pls;
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Pls 2";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -299,6 +423,8 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Virtual-Flash-Cards-Info.plist";
+				INFOPLIST_KEY_NSCameraUsageDescription = Pls;
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Pls 2";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -326,6 +452,70 @@
 			};
 			name = Release;
 		};
+		02DC3FDE2FE51C90007CD9A0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 6ZMGX28GXL;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = NightStandCards/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = NightStandCards;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.queenspuppy.education.Virtual-Flash-Cards.NightStandCards";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		02DC3FDF2FE51C90007CD9A0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 6ZMGX28GXL;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = NightStandCards/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = NightStandCards;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.queenspuppy.education.Virtual-Flash-Cards.NightStandCards";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -343,6 +533,15 @@
 			buildConfigurations = (
 				02D526402F17085900155E21 /* Debug */,
 				02D526412F17085900155E21 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		02DC3FDD2FE51C90007CD9A0 /* Build configuration list for PBXNativeTarget "NightStandCardsExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				02DC3FDE2FE51C90007CD9A0 /* Debug */,
+				02DC3FDF2FE51C90007CD9A0 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

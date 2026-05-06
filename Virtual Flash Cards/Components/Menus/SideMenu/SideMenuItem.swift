@@ -10,6 +10,7 @@ import SwiftUI
 import SwiftData
 
 struct SideMenuItem: View {
+    @Environment(\.dismiss) private var dismiss
     var menuAction: MenuAction
     @State private var showingDeleteMenu: Bool = false
     

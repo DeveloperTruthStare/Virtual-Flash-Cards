@@ -9,28 +9,10 @@
 import SwiftUI
 import SwiftData
 
-enum TagEditingState {
-    case new
-    case edit(Tag)
-    
-    var header: String {
-        switch self {
-        case .new: return "Create New Tag"
-        case .edit(let tag): return "Editing: \(tag.tagName) - Instances (\(tag.requiredCards.count))"
-        }
-    }
-    
-    var confirmText: String {
-        switch self {
-        case .new: return "Create"
-        case .edit: return "Save"
-        }
-    }
-}
-
 struct TagEditor: View {
     @Environment(\.dismiss) private var dismiss
-    @Environment(DataContainer.self) private var dataContainer
+    @Environment(TagStore.self) private var tagStore: TagStore
+    
     @State private var showingDeleteConfirmation = false
 
     var state: TagEditingState = .new
@@ -70,8 +52,7 @@ struct TagEditor: View {
                         if !name.isEmpty {
                             switch self.state {
                             case .new:
-                                let tag = Tag(tagName: name, color: newTagColor)
-                                onTagCreated?(tag)
+                                _ = tagStore.create(name: name, color: newTagColor)
                             case .edit(let tag):
                                 tag.tagName = name
                                 tag.setColor(newTagColor)
@@ -104,9 +85,8 @@ struct TagEditor: View {
                             Image(systemName: "trash")
                         }
                         .confirmationDialog("Delete Tag", isPresented: $showingDeleteConfirmation) {
-                            Button("Delete", role: .destructive)
-                            {                            dataContainer.context.delete(tag)
-                                try? dataContainer.context.save()
+                            Button("Delete", role: .destructive) {
+                                tagStore.delete(id: tag.id)
                                 dismiss()
                             }
                         } message: {

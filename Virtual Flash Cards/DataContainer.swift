@@ -19,7 +19,7 @@ class DataContainer {
         modelContainer.mainContext
     }
     
-    init(includeSampleData: Bool = false) {
+    init() {
         let schema = Schema([
             FlashCard.self,
             FlashCardInstance.self,
@@ -33,34 +33,13 @@ class DataContainer {
         
         do {            
             modelContainer = try ModelContainer(for: schema, configurations: config)
-            
-            if includeSampleData {
-                //loadSampleData()
-            }
-            
         } catch {
             fatalError("Could not Create Model Container: \(error)")
         }
     }
-    
-    private func loadSampleData() {
-        for board in Board.sampleData {
-            context.insert(board)
-        }
-        
-        for flashCard in FlashCard.sampleData {
-            context.insert(flashCard)
-        }
-        for instance in FlashCardInstance.sampleData {
-            context.insert(instance)
-        }
-        for tag in Tag.sampleData {
-            context.insert(tag)
-        }
-    }
 }
 
-private let sampleContainer = DataContainer(includeSampleData: true)
+private let sampleContainer = DataContainer()
 
 extension View {
     func sampleDataContainer() -> some View {
