@@ -44,7 +44,9 @@ struct FlashCardFilterBar: View {
                     }
                 }
             }
-        case .boards( _): return []
+        case .boards( _):
+            print("Unhandled boards")
+            return []
         }
 
         return [
@@ -64,7 +66,7 @@ struct FlashCardFilterBar: View {
             MultiPicker(sections: .constant(calculateTagSections()), selectedOptions: $filterState.selectedTags) { tag in
                 Text(tag.tagName)
             }
-                   
+            
             // Sort by colors, don't filter
             MultiPicker(sections: $filterState.colorSections, selectedOptions: $filterState.selectedColors) { option in
                 RoundedRectangle(cornerRadius: 8)

@@ -29,6 +29,7 @@ struct iPadHomeScreen: View {
     @State private var creatingNewBoard = false
     @State private var showingBoardEditor = false
     @State private var boardEditing: Board? = nil
+    @State private var newBoardName: String = ""
     
     @State private var creatingNewTag = false
     @State private var showingTagEditor = false
@@ -68,6 +69,27 @@ struct iPadHomeScreen: View {
             .sheet(isPresented: $showingTagEditor) {
                 if let tag = tagEditing {
                     TagEditor(state: TagEditingState.edit(tag))
+                }
+            }
+            .popover(isPresented: $showingBoardEditor) {
+                if let board = boardEditing {
+                    VStack {
+                        Text("Editing \(board.name)")
+                            .font(.title2)
+                        TextField("Enter new name for \(board.name)", text: $newBoardName)
+                        HStack {
+                            Button("Cancel") {
+                                newBoardName = ""
+                                showingBoardEditor = false
+                            }
+                            Button("Save") {
+                                board.name = newBoardName
+                                showingBoardEditor = false
+                            }
+                            .disabled(newBoardName.isEmpty)
+                        }
+                    }
+                    .padding(8)
                 }
             }
         }

@@ -25,8 +25,16 @@ struct MultiPicker<Option: Equatable, SelectionView: View>: View {
     
     var body: some View {
         VStack(alignment: .leading) {
-            Button("\(selectedOptions.count) Options Selected") {
+            Button {
                 expanded.toggle()
+            } label: {
+                if selectedOptions.count == 0 {
+                    Text("None")
+                } else if selectedOptions.count == 1 {
+                    Text("One option selected")
+                } else {
+                    Text("\(selectedOptions.count) selected")
+                }
             }
             .buttonStyle(.glass)
             .popover(isPresented: $expanded, attachmentAnchor: .rect(.bounds), arrowEdge: .top) {

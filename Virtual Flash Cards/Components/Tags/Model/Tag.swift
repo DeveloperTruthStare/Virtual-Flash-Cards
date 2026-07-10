@@ -46,6 +46,10 @@ class Tag {
         colorBlue = Double(b)
         colorAlpha = Double(a)
     }
+    
+    func getName() -> String {
+        tagName
+    }
 }
 
 
